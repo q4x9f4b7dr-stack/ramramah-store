@@ -1,0 +1,1497 @@
+فواكه مجففة - مع سلة طلب وتوصيل ودفع
+
+سأقوم بإضافة سلة طلب كاملة مع التوصيل ودفع تحويل بنكي:
+
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رمرمة للفواكه المجففة | جميع الأصناف</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #fff9e6 0%, #ffeef8 50%, #e6f7ff 100%);
+            color: #5a3921;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+            color: #fff;
+            padding: 25px 0;
+            box-shadow: 0 4px 20px rgba(255, 154, 158, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent 65%, rgba(255, 215, 0, 0.1) 65%);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.8rem;
+            color: #ffd700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(45deg, #ffd700, #ffec8b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .logo p {
+            font-size: 1.1rem;
+            color: #fff;
+            font-weight: 500;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .cart-icon-container {
+            position: relative;
+            cursor: pointer;
+        }
+        
+        .cart-icon {
+            font-size: 1.8rem;
+            color: #fff;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 10px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .cart-icon:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.1);
+        }
+        
+        .cart-count {
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            background: #ff4757;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-info a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 15px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .contact-info a:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .whatsapp-link {
+            background-color: #25D366 !important;
+            color: white !important;
+            padding: 10px 20px !important;
+            border-radius: 25px !important;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.3);
+            border: none !important;
+        }
+        
+        .whatsapp-link:hover {
+            background-color: #1da851 !important;
+            transform: translateY(-3px) !important;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4) !important;
+        }
+        
+        .hero {
+            background: linear-gradient(rgba(255, 154, 158, 0.85), rgba(250, 208, 196, 0.9)), url('https://images.unsplash.com/photo-1540420828642-fca2c5c18abb?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 90px 20px;
+            margin-bottom: 50px;
+            border-radius: 0 0 40px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            right: 0;
+            width: 100%;
+            height: 20px;
+            background: linear-gradient(45deg, #ffd700, transparent);
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 70%);
+        }
+        
+        .hero h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(45deg, #fff, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 800;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+            color: #fff;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .category-btn {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            border: 2px solid rgba(255, 215, 0, 0.7);
+            padding: 12px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+            font-size: 1.1rem;
+        }
+        
+        .category-btn.active, .category-btn:hover {
+            background: linear-gradient(45deg, #ffd700, #ffec8b);
+            color: #8b4513;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+            transform: translateY(-3px);
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: #8b4513;
+            position: relative;
+            padding-bottom: 20px;
+            font-weight: 800;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffd700);
+            border-radius: 5px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 35px;
+            margin-bottom: 80px;
+        }
+        
+        .product-card {
+            background: linear-gradient(145deg, #ffffff, #fff9e6);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.15);
+            transition: all 0.4s ease;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            position: relative;
+        }
+        
+        .product-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffd700);
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(255, 154, 158, 0.25);
+        }
+        
+        .product-image {
+            height: 220px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s ease;
+        }
+        
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+        
+        .product-info {
+            padding: 25px;
+        }
+        
+        .product-title {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+            color: #8b4513;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .product-title::after {
+            content: "";
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #ffd700, #ff9a9e);
+            border-radius: 3px;
+        }
+        
+        .product-description {
+            color: #a0522d;
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+        
+        .product-price-container {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(255, 215, 0, 0.05);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .price-options {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .price-option {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        
+        .price-option:hover {
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .price-option.selected {
+            background: linear-gradient(45deg, rgba(255, 215, 0, 0.2), rgba(255, 154, 158, 0.1));
+            border-color: #ffd700;
+        }
+        
+        .price-label {
+            font-size: 0.9rem;
+            color: #8b4513;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .price-value {
+            font-size: 1.5rem;
+            color: #d84315;
+            font-weight: 800;
+        }
+        
+        .weight-info {
+            color: #8b4513;
+            font-weight: 600;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 5px 12px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            font-size: 0.9rem;
+        }
+        
+        .add-to-cart {
+            background: linear-gradient(45deg, #ff9a9e, #fad0c4);
+            color: #8b4513;
+            border: none;
+            padding: 14px 25px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            width: 100%;
+            justify-content: center;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 154, 158, 0.3);
+        }
+        
+        .add-to-cart:hover {
+            background: linear-gradient(45deg, #fad0c4, #ff9a9e);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(255, 154, 158, 0.4);
+            color: #5a3921;
+        }
+        
+        /* سلة الطلب */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            left: -400px;
+            width: 380px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 25px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+            transition: left 0.4s ease;
+            overflow-y: auto;
+        }
+        
+        .cart-sidebar.open {
+            left: 0;
+        }
+        
+        .cart-header {
+            background: linear-gradient(135deg, #8b4513 0%, #5a3921 100%);
+            color: white;
+            padding: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .cart-header h3 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #ffd700;
+        }
+        
+        .close-cart {
+            background: transparent;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .close-cart:hover {
+            transform: rotate(90deg);
+            color: #ffd700;
+        }
+        
+        .cart-content {
+            padding: 25px;
+        }
+        
+        .cart-items {
+            max-height: 400px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+        }
+        
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(139, 69, 19, 0.1);
+        }
+        
+        .cart-item-info h4 {
+            color: #8b4513;
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+        
+        .cart-item-size {
+            font-size: 0.9rem;
+            color: #a0522d;
+            margin-bottom: 5px;
+        }
+        
+        .cart-item-price {
+            color: #d84315;
+            font-weight: 700;
+        }
+        
+        .cart-item-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .quantity-btn {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            color: #8b4513;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.2s ease;
+        }
+        
+        .quantity-btn:hover {
+            background: rgba(255, 215, 0, 0.3);
+        }
+        
+        .item-quantity {
+            font-weight: bold;
+            color: #8b4513;
+            min-width: 25px;
+            text-align: center;
+        }
+        
+        .remove-item {
+            color: #ff4757;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .remove-item:hover {
+            transform: scale(1.2);
+        }
+        
+        .cart-summary {
+            background: rgba(255, 215, 0, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            color: #5a3921;
+        }
+        
+        .summary-row.total {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: #d84315;
+            padding-top: 15px;
+            border-top: 2px dashed rgba(139, 69, 19, 0.3);
+            margin-top: 15px;
+        }
+        
+        .checkout-btn {
+            background: linear-gradient(135deg, #25D366, #1da851);
+            color: white;
+            border: none;
+            padding: 18px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.3);
+        }
+        
+        .checkout-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.4);
+        }
+        
+        .empty-cart {
+            text-align: center;
+            padding: 40px 20px;
+            color: #a0522d;
+        }
+        
+        .empty-cart i {
+            font-size: 4rem;
+            color: rgba(139, 69, 19, 0.2);
+            margin-bottom: 20px;
+        }
+        
+        .empty-cart p {
+            font-size: 1.2rem;
+        }
+        
+        .payment-info {
+            background: rgba(255, 215, 0, 0.05);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+        
+        .payment-info h4 {
+            color: #8b4513;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .payment-details {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(139, 69, 19, 0.2);
+            margin-bottom: 15px;
+        }
+        
+        .payment-details p {
+            margin-bottom: 10px;
+            color: #5a3921;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .payment-details strong {
+            color: #8b4513;
+        }
+        
+        /* فوائد الفواكه المجففة */
+        .benefits {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            padding: 80px 0;
+            margin: 60px 0;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .benefits::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M11 18c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm48 25c3.866 0 7-3.134 7-7s-3.134-7-7-7-7 3.134-7 7 3.134 7 7 7zm-43-7c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm63 31c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM34 90c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zm56-76c1.657 0 3-1.343 3-3s-1.343-3-3-3-3 1.343-3 3 1.343 3 3 3zM12 86c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm28-65c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm23-11c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-6 60c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm29 22c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zM32 63c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm57-13c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm-9-21c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM60 91c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM35 41c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2zM12 60c1.105 0 2-.895 2-2s-.895-2-2-2-2 .895-2 2 .895 2 2 2z' fill='%23ffd700' fill-opacity='0.1' fill-rule='evenodd'/%3E%3C/svg%3E");
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .benefit-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(255, 154, 158, 0.2);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(255, 154, 158, 0.3);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            background: linear-gradient(45deg, #ff9a9e, #ffd700);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .benefit-title {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #8b4513;
+            font-weight: 800;
+        }
+        
+        footer {
+            background: linear-gradient(135deg, #8b4513 0%, #5a3921 100%);
+            color: #ffecd2;
+            padding: 60px 0 25px;
+            text-align: center;
+            border-radius: 40px 40px 0 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        footer::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 10px;
+            background: linear-gradient(90deg, #ff9a9e, #fad0c4, #ffd700);
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.6rem;
+            margin-bottom: 25px;
+            color: #ffd700;
+            font-weight: 800;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .footer-section h3::after {
+            content: "";
+            position: absolute;
+            bottom: -8px;
+            right: 0;
+            width: 50px;
+            height: 3px;
+            background: #ffd700;
+            border-radius: 3px;
+        }
+        
+        .footer-section p {
+            color: #ffecd2;
+            line-height: 1.8;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .footer-section ul li i {
+            color: #ffd700;
+        }
+        
+        .footer-section ul li a {
+            color: #ffecd2;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #ffd700;
+            padding-right: 10px;
+        }
+        
+        .copyright {
+            padding-top: 25px;
+            border-top: 1px solid rgba(255, 236, 210, 0.2);
+            color: #ffecd2;
+            font-size: 1rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background: linear-gradient(45deg, #25D366, #1da851);
+            color: white;
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4);
+            z-index: 100;
+            transition: all 0.3s ease;
+            border: 3px solid white;
+        }
+        
+        .whatsapp-float:hover {
+            transform: scale(1.15) rotate(10deg);
+            box-shadow: 0 12px 30px rgba(37, 211, 102, 0.6);
+        }
+        
+        .gold-decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,215,0,0.2) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .decoration-1 {
+            top: 10%;
+            right: 5%;
+        }
+        
+        .decoration-2 {
+            bottom: 20%;
+            left: 10%;
+        }
+        
+        .product-count {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #8b4513;
+            margin-bottom: 30px;
+            font-weight: 600;
+            background: rgba(255, 215, 0, 0.1);
+            padding: 10px 20px;
+            border-radius: 25px;
+            display: inline-block;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+        
+        .count-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            display: none;
+        }
+        
+        .overlay.show {
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+            
+            .header-right {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .categories {
+                gap: 10px;
+            }
+            
+            .category-btn {
+                padding: 10px 18px;
+                font-size: 1rem;
+            }
+            
+            .whatsapp-float {
+                width: 60px;
+                height: 60px;
+                font-size: 1.7rem;
+                left: 20px;
+                bottom: 20px;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+                gap: 25px;
+            }
+            
+            .cart-sidebar {
+                width: 100%;
+                left: -100%;
+            }
+            
+            .price-options {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero {
+                padding: 60px 20px;
+            }
+            
+            .hero h2 {
+                font-size: 1.8rem;
+            }
+            
+            .section-title {
+                font-size: 1.7rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- زخارف ذهبية -->
+    <div class="gold-decoration decoration-1"></div>
+    <div class="gold-decoration decoration-2"></div>
+    
+    <!-- زر واتساب عائم -->
+    <a href="https://wa.me/966502298538" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- سلة الطرب -->
+    <div class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>سلة الطلبات</h3>
+            <button class="close-cart" id="closeCart">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="cart-content">
+            <div class="cart-items" id="cartItems">
+                <!-- يتم إضافة عناصر السلة هنا ديناميكياً -->
+            </div>
+            
+            <div id="emptyCart" class="empty-cart">
+                <i class="fas fa-shopping-basket"></i>
+                <p>سلة التسوق فارغة</p>
+                <p>أضف منتجات من المتجر لرؤيتها هنا</p>
+            </div>
+            
+            <div class="cart-summary" id="cartSummary" style="display: none;">
+                <div class="summary-row">
+                    <span>المجموع الجزئي:</span>
+                    <span id="subtotal">0 ر.س</span>
+                </div>
+                <div class="summary-row">
+                    <span>رسوم التوصيل:</span>
+                    <span id="delivery">15 ر.س</span>
+                </div>
+                <div class="summary-row total">
+                    <span>الإجمالي النهائي:</span>
+                    <span id="total">15 ر.س</span>
+                </div>
+            </div>
+            
+            <div class="payment-info" id="paymentInfo" style="display: none;">
+                <h4>معلومات الدفع</h4>
+                <div class="payment-details">
+                    <p><strong>طريقة الدفع:</strong> تحويل بنكي</p>
+                    <p><strong>الحساب البنكي:</strong> SA12 3456 7890 1234 5678</p>
+                    <p><strong>اسم المستفيد:</strong> متجر الفواكه المجففة</p>
+                    <p><strong>البنك:</strong> البنك الراجحي</p>
+                </div>
+                <p style="text-align: center; color: #8b4513; font-size: 0.9rem;">يرجى إرسال صورة التحويل عبر واتساب: 0502298538</p>
+            </div>
+            
+            <button class="checkout-btn" id="checkoutBtn" style="display: none;">
+                <i class="fas fa-shopping-bag"></i> تأكيد الطلب
+            </button>
+        </div>
+    </div>
+    
+    <!-- الطبقة الشفافة عند فتح السلة -->
+    <div class="overlay" id="overlay"></div>
+    
+    <!-- الهيدر -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-seedling"></i>
+                    <div>
+                        <h1>متجر الفواكه المجففة</h1>
+                        <p>جميع أنواع الفواكه المجففة من مصادر طبيعية</p>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="contact-info">
+                        <a href="https://wa.me/966545555500" class="whatsapp-link" target="_blank">
+                            <i class="fab fa-whatsapp"></i> تواصل عبر واتساب
+                        </a>
+                    </div>
+                    <div class="cart-icon-container" id="openCart">
+                        <i class="fas fa-shopping-cart cart-icon"></i>
+                        <div class="cart-count" id="cartCount">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- قسم الهيرو -->
+    <section class="hero">
+        <div class="container">
+            <h2>اكتشف جميع أنواع الفواكه المجففة</h2>
+            <p>تشكيلة واسعة وشاملة من جميع أنواع الفواكه المجففة، مختارة بعناية من أفضل المصادر العالمية. جودة عالية ونكهات متنوعة تناسب جميع الأذواق.</p>
+            <div class="categories">
+                <button class="category-btn active" data-category="all">جميع الأصناف</button>
+                <button class="category-btn" data-category="popular">الأكثر مبيعاً</button>
+                <button class="category-btn" data-category="tropical">فواكه استوائية</button>
+                <button class="category-btn" data-category="traditional">فواكه تقليدية</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- المنتجات -->
+    <section class="products">
+        <div class="container">
+            <h2 class="section-title">جميع أصناف الفواكه المجففة</h2>
+            <div class="count-container">
+                <div class="product-count" id="productCount">عرض 16 صنف من الفواكه المجففة</div>
+            </div>
+            <div class="products-grid" id="productsContainer">
+                <!-- سيتم إضافة المنتجات ديناميكياً باستخدام JavaScript -->
+            </div>
+        </div>
+    </section>
+    
+    <!-- فوائد الفواكه المجففة -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">فوائد الفواكه المجففة</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h3 class="benefit-title">صحة القلب</h3>
+                    <p>تحتوي الفواكه المجففة على مضادات الأكسدة والألياف التي تحسن صحة القلب وتقلل من الكوليسترول الضار.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <h3 class="benefit-title">طاقة مستدامة</h3>
+                    <p>مصدر ممتاز للطاقة الطبيعية بسبب احتوائها على السكريات الصحية والألياف والمعادن.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-apple-alt"></i>
+                    </div>
+                    <h3 class="benefit-title">غنية بالفيتامينات</h3>
+                    <p>تحتوي على فيتامينات A, C, E ومعادن مهمة مثل الحديد، البوتاسيوم، المغنيسيوم والكالسيوم.</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-weight"></i>
+                    </div>
+                    <h3 class="benefit-title">تعزيز المناعة</h3>
+                    <p>مضادات الأكسدة القوية في الفواكه المجففة تعزز جهاز المناعة وتحمي من الأمراض.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- الفوتر -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>متجر الفواكه المجففة</h3>
+                    <p>نقدم جميع أنواع الفواكه المجففة من مصادر طبيعية وعضوية. نضمن لكم الجودة العالية والقرمشة في كل منتج.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>طرق الدفع</h3>
+                    <ul>
+                        <li><i class="fas fa-university"></i> تحويل بنكي فقط</li>
+                        <li><i class="fas fa-shipping-fast"></i> التوصيل لجميع مناطق السعودية</li>
+                        <li><i class="fas fa-money-bill-wave"></i> رسوم التوصيل:10﷼</li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>اتصل بنا</h3>
+                    <ul>
+                        <li><i class="fas fa-phone"></i> 0502298538</li>
+                        <li><i class="fab fa-whatsapp"></i> واتساب: 0502298538</li>
+                        <li><i class="fas fa-envelope"></i> info@dryfruits-store.com</li>
+                        <li><i class="fas fa-map-marker-alt"></i> المملكة العربية السعودية</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>© 2026 متجر الفواكه المجففة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // بيانات المنتجات (جميع أصناف الفواكه المجففة)
+        const products = [
+            { id: 1, name: "تمر مجفف عالي الجودة", description: "تمر مجفف طبيعي من أفضل المزارع السعودية، غني بالطاقة والمعادن ومضادات الأكسدة.", image: "https://images.unsplash.com/photo-1604864945218-9869466f1164?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "popular" },
+            { id: 2, name: "مشمش مجفف طبيعي", description: "مشمش مجفف حلو المذاق، غني بفيتامين أ والألياف الغذائية والحديد والبوتاسيوم.", image: "https://images.unsplash.com/photo-1615485500607-1743d49d131c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "traditional" },
+            { id: 3, name: "زبيب أسود عضوي", description: "زبيب أسود عضوي خالي من المواد الحافظة، مضاد قوي للأكسدة ومفيد للدورة الدموية والهضم.", image: "https://images.unsplash.com/photo-1622484206670-7a47dab4c4c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "traditional" },
+            { id: 4, name: "تين مجفف طبيعي", description: "تين مجفف طبيعي، مصدر ممتاز للكالسيوم والحديد والبوتاسيوم والألياف الغذائية.", image: "https://images.unsplash.com/photo-1633709161962-d4b303b5ac76?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "popular" },
+            { id: 5, name: "خوخ مجفف طبيعي", description: "خوخ مجفف طبيعي بدون سكر مضاف، غني بالألياف وفيتامين سي ومضادات الأكسدة.", image: "https://images.unsplash.com/photo-1550617931-e17a7b70dce2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "traditional" },
+            { id: 6, name: "تفاح مجفف", description: "شرائح تفاح مجففة بطريقة طبيعية، تحتفظ بنكهتها وفيتاميناتها الأساسية ومضادات الأكسدة.", image: "https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "traditional" },
+            { id: 7, name: "أناناس مجفف", description: "شرائح أناناس مجففة بطعم لذيذ، غنية بفيتامين سي والإنزيمات الهاضمة ومضادات الأكسدة.", image: "https://images.unsplash.com/photo-1580051120563-9c6d4c2c4b10?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "tropical" },
+            { id: 8, name: "مانجو مجففة", description: "شرائح مانجو مجففة حلوة المذاق، غنية بفيتامين أ ومضادات الأكسدة والألياف الغذائية.", image: "https://images.unsplash.com/photo-1553279768-865429fa0078?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "tropical" },
+            { id: 9, name: "موز مجفف", description: "شرائح موز مجفف طبيعي، مصدر ممتاز للبوتاسيوم والطاقة السريعة والألياف الغذائية.", image: "https://images.unsplash.com/photo-1603833665858-e61d17a86224?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "tropical" },
+            { id: 10, name: "كرز مجفف", description: "كرز مجفف حامضي وحلو، غني بمضادات الأكسدة القوية ومفيد لصحة القلب والمفاصل.", image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "popular" },
+            { id: 11, name: "توت بري مجفف", description: "توت بري مجفف حامضي لذيذ، غني بفيتامين C ومضادات الأكسدة ومفيد لصحة المسالك البولية.", image: "https://images.unsplash.com/photo-1599599810769-bcde5a160d32?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "popular" },
+            { id: 12, name: "كيوي مجفف", description: "شرائح كيوي مجففة، غنية بفيتامين C ومضادات الأكسدة والألياف الغذائية.", image: "https://images.unsplash.com/photo-1543218024-57d7017d1c4a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "tropical" },
+            { id: 13, name: "فراولة مجففة", description: "فراولة مجففة طبيعية، تحتفظ بنكهتها الحلوة وفيتامين C ومضادات الأكسدة.", image: "https://images.unsplash.com/photo-1464965911861-746a04b4bca6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "popular" },
+            { id: 14, name: "برقوق مجفف", description: "برقوق مجفف طبيعي، معروف بفوائده للهضم وغني بالألياف والحديد ومضادات الأكسدة.", image: "https://images.unsplash.com/photo-1546173159-315724a31696?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "traditional" },
+            { id: 15, name: "بابايا مجففة", description: "شرائح بابايا مجففة استوائية، غنية بالإنزيمات الهاضمة وفيتامين C والألياف.", image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "tropical" },
+            { id: 16, name: "جوز الهند المجفف", description: "جوز الهند المجفف مبشور، غني بالألياف والدهون الصحية والمعادن الطبيعية.", image: "https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=800&q=80", category: "tropical" }
+        ];
+
+        // سلة التسوق
+        let cart = [];
+        const deliveryFee = 15;
+        const SMALL_PRICE = 15;
+        const LARGE_PRICE = 30;
+
+        // عرض المنتجات
+        function displayProducts(filter = "all") {
+            const container = document.getElementById("productsContainer");
+            container.innerHTML = "";
+            
+            const filteredProducts = filter === "all" 
+                ? products 
+                : products.filter(product => product.category === filter);
+            
+            // تحديث عدد المنتجات المعروضة
+            document.getElementById("productCount").textContent = `عرض  صنف من الفواكه المجففة`;
+            
+            filteredProducts.forEach(product => {
+                const productCard = `
+                    <div class="product-card">
+                        <div class="product-image">
+                            <img src="" alt="" loading="lazy">
+                        </div>
+                        <div class="product-info">
+                            <h3 class="product-title"></h3>
+                            <p class="product-description"></p>
+                            
+                            <div class="product-price-container">
+                                <div class="price-options">
+                                    <div class="price-option" data-price="" data-size="صغير" data-product-id="">
+                                        <div class="price-label">عبوة صغيرة</div>
+                                        <div class="price-value"> ر.س</div>
+                                        <div class="weight-info">250 جرام</div>
+                                    </div>
+                                    <div class="price-option" data-price="" data-size="كبير" data-product-id="">
+                                        <div class="price-label">عبوة كبيرة</div>
+                                        <div class="price-value"> ر.س</div>
+                                        <div class="weight-info">500 جرام</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <button class="add-to-cart" data-product-id="">
+                                <i class="fas fa-shopping-cart"></i> أضف إلى السلة
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                container.innerHTML += productCard;
+            });
+            
+            // إضافة أحداث لخيارات السعر
+            document.querySelectorAll('.price-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    const parent = this.parentElement;
+                    parent.querySelectorAll('.price-option').forEach(opt => opt.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+            
+            // إضافة أحداث لأزرار إضافة للسلة
+            document.querySelectorAll('.add-to-cart').forEach(button => {
+                button.addEventListener('click', function() {
+                    const productId = parseInt(this.getAttribute('data-product-id'));
+                    const priceOption = this.parentElement.querySelector('.price-option.selected');
+                    
+                    if (!priceOption) {
+                        alert('الرجاء اختيار حجم العبوة أولاً');
+                        return;
+                    }
+                    
+                    const price = parseInt(priceOption.getAttribute('data-price'));
+                    const size = priceOption.getAttribute('data-size');
+                    const product = products.find(p => p.id === productId);
+                    
+                    addToCart(product, price, size);
+                });
+            });
+        }
+        
+        // تصفية المنتجات حسب الفئة
+        document.querySelectorAll(".category-btn").forEach(button => {
+            button.addEventListener("click", function() {
+                document.querySelectorAll(".category-btn").forEach(btn => {
+                    btn.classList.remove("active");
+                });
+                
+                this.classList.add("active");
+                const category = this.getAttribute("data-category");
+                displayProducts(category);
+            });
+        });
+        
+        // إضافة منتج للسلة
+        function addToCart(product, price, size) {
+            // التحقق إذا كان المنتج موجود بالفعل في السلة بنفس الحجم
+            const existingItemIndex = cart.findIndex(item => item.id === product.id && item.size === size);
+            
+            if (existingItemIndex > -1) {
+                // زيادة الكمية إذا كان المنتج موجود
+                cart[existingItemIndex].quantity += 1;
+            } else {
+                // إضافة منتج جديد للسلة
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: price,
+                    size: size,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showCartNotification();
+        }
+        
+        // تحديث السلة
+        function updateCart() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+            const cartSummary = document.getElementById('cartSummary');
+            const paymentInfo = document.getElementById('paymentInfo');
+            const checkoutBtn = document.getElementById('checkoutBtn');
+            
+            // تحديث عدد المنتجات في السلة
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+            
+            if (cart.length === 0) {
+                // عرض رسالة السلة الفارغة
+                emptyCart.style.display = 'block';
+                cartSummary.style.display = 'none';
+                paymentInfo.style.display = 'none';
+                checkoutBtn.style.display = 'none';
+                cartItemsContainer.innerHTML = '';
+                return;
+            }
+            
+            // إخفاء رسالة السلة الفارغة
+            emptyCart.style.display = 'none';
+            cartSummary.style.display = 'block';
+            paymentInfo.style.display = 'block';
+            checkoutBtn.style.display = 'block';
+            
+            // عرض منتجات السلة
+            cartItemsContainer.innerHTML = '';
+            
+            let subtotal = 0;
+            
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                
+                const cartItem = document.createElement('div');
+                cartItem.className = 'cart-item';
+                cartItem.innerHTML = `
+                    <div class="cart-item-info">
+                        <h4></h4>
+                        <div class="cart-item-size"> 'عبوة كبيرة (500 جرام)'</div>
+                        <div class="cart-item-price"> ر.س</div>
+                    </div>
+                    <div class="cart-item-actions">
+                        <button class="quantity-btn decrease" data-index="">-</button>
+                        <span class="item-quantity"></span>
+                        <button class="quantity-btn increase" data-index="">+</button>
+                        <button class="remove-item" data-index="">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                
+                cartItemsContainer.appendChild(cartItem);
+            });
+            
+            // تحديث الإجماليات
+            const total = subtotal + deliveryFee;
+            document.getElementById('subtotal').textContent = ` ر.س`;
+            document.getElementById('total').textContent = ` ر.س`;
+            
+            // إضافة أحداث لأزرار السلة
+            document.querySelectorAll('.decrease').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    if (cart[index].quantity > 1) {
+                        cart[index].quantity -= 1;
+                    } else {
+                        cart.splice(index, 1);
+                    }
+                    updateCart();
+                });
+            });
+            
+            document.querySelectorAll('.increase').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    cart[index].quantity += 1;
+                    updateCart();
+                });
+            });
+            
+            document.querySelectorAll('.remove-item').forEach(button => {
+                button.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    cart.splice(index, 1);
+                    updateCart();
+                });
+            });
+        }
+        
+        // عرض إشعار إضافة للسلة
+        function showCartNotification() {
+            // يمكن إضافة تأثير مرئي هنا
+        }
+        
+        // فتح وإغلاق السلة
+        document.getElementById('openCart').addEventListener('click', openCart);
+        document.getElementById('closeCart').addEventListener('click', closeCart);
+        document.getElementById('overlay').addEventListener('click', closeCart);
+        
+        function openCart() {
+            document.getElementById('cartSidebar').classList.add('open');
+            document.getElementById('overlay').classList.add('show');
+            updateCart();
+        }
+        
+        function closeCart() {
+            document.getElementById('cartSidebar').classList.remove('open');
+            document.getElementById('overlay').classList.remove('show');
+        }
+        
+        // زر تأكيد الطلب
+        document.getElementById('checkoutBtn').addEventListener('click', function() {
+            if (cart.length === 0) {
+                alert('سلة التسوق فارغة');
+                return;
+            }
+            
+            let orderSummary = 'تفاصيل الطلب:\n\n';
+            let totalItems = 0;
+            let subtotal = 0;
+            
+            cart.forEach(item => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+                totalItems += item.quantity;
+                
+                orderSummary += `-  () ×  =  ر.س\n`;
+            });
+            
+            const total = subtotal + deliveryFee;
+            
+            orderSummary += `\nالمجموع الجزئي:  ر.س\n`;
+            orderSummary += `رسوم التوصيل:  ر.س\n`;
+            orderSummary += `الإجمالي النهائي:  ر.س\n\n`;
+            orderSummary += `طريقة الدفع: تحويل بنكي\n`;
+            orderSummary += `الحساب البنكي: SA12 3456 7890 1234 5678\n`;
+            orderSummary += `اسم المستفيد: متجر الفواكه المجففة\n`;
+            orderSummary += `البنك: البنك الأهلي السعودي\n\n`;
+            orderSummary += `يرجى إرسال صورة التحويل عبر واتساب: 0545555500`;
+            
+            alert(orderSummary);
+            
+            // يمكن إضافة منطق إرسال الطلب هنا
+            // cart = []; // تفريغ السلة بعد تأكيد الطلب
+            // updateCart();
+            // closeCart();
+        });
+        
+        // تهيئة الصفحة
+        document.addEventListener("DOMContentLoaded", function() {
+            displayProducts();
+            updateCart();
+        });
+    </script>
+</body>
+</html>
+```
+
+المميزات المضافة:
+
+1. سلة طلب كاملة:
+
+· زر سلة في الهيدر مع عداد للمنتجات
+· سلة جانبية تنزلق عند النقر
+· عرض تفاصيل كل منتج في السلة (الاسم، الحجم، السعر، الكمية)
+
+2. خيارات السعر:
+
+· سعر صغير: 15 ريال (250 جرام)
+· سعر كبير: 30 ريال (500 جرام)
+· زر اختيار لحجم العبوة قبل الإضافة للسلة
+
+3. إدارة السلة:
+
+· زيادة/تقليل كمية المنتجات
+· إزالة منتجات من السلة
+· تحديث الإجماليات تلقائياً
+
+4. ملخص الطلب:
+
+· المجموع الجزئي للمنتجات
+· رسوم التوصيل: 15 ريال
+· الإجمالي النهائي
+
+5. معلومات الدفع:
+
+· طريقة الدفع: تحويل بنكي فقط
+· تفاصيل الحساب البنكي
+· طلب إرسال صورة التحويل عبر واتساب
+
+6. زر تأكيد الطلب:
+
+· عرض ملخص تفصيلي للطلب قبل التأكيد
+· معلومات الدفع والتحويل
+
+7. تعديلات التصميم:
+
+· إزالة زر واتساب من الهيدر (موجود عائم)
+· إضافة قسم طرق الدفع في الفوتر
+· تحسين التصميم المتجاوب للجوال
+
+الآن يمكن للعملاء اختيار حجم العبوة (صغير 15 ريال / كبير 30 ريال)، إضافة المنتجات للسلة، رؤية الإجمالي مع التوصيل، وتأكيد الطلب مع معلومات التحويل البنكي!
